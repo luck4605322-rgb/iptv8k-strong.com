@@ -1,3 +1,4 @@
+import Script from "next/script"
 import { Analytics } from "@vercel/analytics/next"
 import type { Metadata, Viewport } from "next"
 import { Oswald, Inter } from "next/font/google"
@@ -130,6 +131,13 @@ export default async function LangLayout({
   return (
     <html lang={lang} className={`dark bg-background ${oswald.variable} ${inter.variable}`}>
       <body className="antialiased font-sans">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-3LKDR7BM8K"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-3LKDR7BM8K');`}
+        </Script>
         <AnimatedBackground />
         {children}
         <FloatingContact />
