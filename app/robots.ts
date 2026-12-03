@@ -16,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     // Must stay in sync with app/sitemap.ts (root + 12 locale home pages).
-    sitemap: absoluteUrl("/sitemap.xml"),
+    sitemap: [absoluteUrl("/sitemap.xml"), absoluteUrl("/video-sitemap.xml")],
     host: siteConfig.siteUrl,
   }
 }

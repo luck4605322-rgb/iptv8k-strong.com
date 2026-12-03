@@ -33,6 +33,19 @@ const offerMeta = [
 
 // Product-level facts that power the long-tail keyword coverage in the markup
 // and must stay identical to what the page copy claims.
+// Hero product showcase video (components/hero.tsx). duration parsed from the
+// MP4 box structure (mvhd timescale 1000, 10s). uploadDate = first git commit
+// that added the file.
+const heroVideo = {
+  name: "Strong 8K IPTV smart TV showcase",
+  description:
+    "Strong 8K IPTV interface playing live sports on an ultra-thin smart TV in 4K/8K Ultra HD.",
+  thumbnailUrl: absoluteUrl("/hero-tv.png"),
+  contentUrl: absoluteUrl("/hero-showcase.mp4"),
+  uploadDate: "2026-11-30",
+  duration: "PT10S",
+}
+
 const productSpecs = [
   { name: "Live channels", value: "60,000+" },
   { name: "Movies & series (VOD)", value: "200,000+" },
@@ -198,6 +211,19 @@ export function StructuredData({ lang, dict }: { lang: Locale; dict: Dictionary 
           },
         })),
       },
+    },
+    {
+      // Hero video shown in the showcase slot of every locale's home page.
+      "@type": "VideoObject",
+      "@id": `${base}#hero-video`,
+      name: heroVideo.name,
+      description: heroVideo.description,
+      thumbnailUrl: [heroVideo.thumbnailUrl],
+      uploadDate: heroVideo.uploadDate,
+      duration: heroVideo.duration,
+      contentUrl: heroVideo.contentUrl,
+      isFamilyFriendly: true,
+      inLanguage: lang,
     },
     {
       "@type": "FAQPage",
