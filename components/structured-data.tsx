@@ -21,6 +21,9 @@ function reviewDate(index: number): string {
   return d.toISOString().slice(0, 10)
 }
 
+// One year out, kept as a stable date so the price offer stays valid for crawlers.
+const PRICE_VALID_UNTIL = "2027-12-31"
+
 // Prices in USD, locale-independent. Personal subscriptions + reseller credit packs.
 const offerMeta = [
   { name: "1 Month", price: "6.99", period: "P1M" },
@@ -42,7 +45,7 @@ const heroVideo = {
     "Strong 8K IPTV interface playing live sports on an ultra-thin smart TV in 4K/8K Ultra HD.",
   thumbnailUrl: absoluteUrl("/hero-tv.png"),
   contentUrl: absoluteUrl("/hero-showcase.mp4"),
-  uploadDate: "2026-11-30",
+  uploadDate: "2026-11-30T11:51:37+08:00",
   duration: "PT10S",
 }
 
@@ -203,6 +206,7 @@ export function StructuredData({ lang, dict }: { lang: Locale; dict: Dictionary 
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
           url: `${base}#pricing`,
+          priceValidUntil: PRICE_VALID_UNTIL,
           priceSpecification: {
             "@type": "UnitPriceSpecification",
             price: o.price,
